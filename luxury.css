@@ -112,3 +112,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Keep the opening detail card and tour controls apart. */
 @media(min-width:651px){.cinematic-home .opening-detail{bottom:12vh}.cinematic-home:has(#home .copy.active) .skip-film{left:5.5%;right:auto;bottom:22px;background:#fbfaf6;font-size:10px;padding:7px 12px}.cinematic-home:has(#home .copy.active) footer{visibility:hidden}}
 @media(max-width:650px){.cinematic-home .opening-detail{display:none}.cinematic-home .opening-caption{bottom:13vh}.cinematic-home:has(#home .copy.active) .skip-film{bottom:25px;right:5.5%;font-size:10px}}
+
+/* Cinematic navigation: no opaque bar over the opening film. */
+.cinematic-home header{transition:background-color 220ms var(--ease-out),border-color 220ms var(--ease-out),box-shadow 220ms var(--ease-out),color 220ms var(--ease-out);border-radius:8px}
+.cinematic-home:has(#home .copy.active) header{top:0;left:0;right:0;padding:23px 5%;border:0;border-radius:0;background:linear-gradient(180deg,rgba(19,39,65,.55),rgba(19,39,65,0));box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:white}
+.cinematic-home:has(#home .copy.active) header .brand{font-weight:500;letter-spacing:.24em;color:white;text-shadow:0 1px 7px #142d49}
+.cinematic-home:has(#home .copy.active) header .brand-mark{border-color:#ffffffb3}.cinematic-home:has(#home .copy.active) header .brand-mark b,.cinematic-home:has(#home .copy.active) header .brand small{color:#fff}
+.cinematic-home:has(#home .copy.active) .desktop-nav{gap:clamp(18px,2.8vw,44px);align-items:center}.cinematic-home:has(#home .copy.active) .desktop-nav a:not(.cta){color:#fff;font-weight:500;font-size:13px;text-shadow:0 1px 8px #142d49}.cinematic-home:has(#home .copy.active) .desktop-nav a:not(.cta):after{background:#fff}
+.cinematic-home:has(#home .copy.active) header .cta.primary{background:#fff;border-color:#fff;color:#253346;border-radius:100px;padding:10px 22px;min-height:40px;box-shadow:0 3px 14px #142d4925}.cinematic-home:has(#home .copy.active) header .cta.primary:hover{background:#e9f1fa;color:#253346}
+.cinematic-home:has(#home .copy.active) .mobile-nav summary{color:white;border-color:#ffffff8c;border-radius:100px;background:#ffffff13;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}.cinematic-home:has(#home .copy.active) .mobile-nav>div{color:#29251f}.cinematic-home:has(#home .copy.active) .mobile-nav>div a{color:#29251f}.cinematic-home:has(#home .copy.active) .mobile-nav>div a.cta.primary{background:#352b21;color:#fff;border-color:#352b21}
+@media(max-width:650px){.cinematic-home:has(#home .copy.active) header{padding:15px 5%}.cinematic-home:has(#home .copy.active) header .brand{letter-spacing:.17em}}
+@media(prefers-reduced-motion:reduce){.cinematic-home header{transition:none}}
