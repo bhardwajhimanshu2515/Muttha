@@ -1,0 +1,12 @@
+import * as T from './three.module.js';
+const canvas=document.getElementById('building3d'),container=canvas?.closest('.building-model');if(canvas){try{
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setClearColor(0xe9e3d8);renderer.outputColorSpace=T.SRGBColorSpace;
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),tower=new T.Group();scene.add(tower);scene.add(new T.HemisphereLight(0xfdf8ec,0x84765e,2.1));const sun=new T.DirectionalLight(0xffffff,2.2);sun.position.set(7,12,8);scene.add(sun);const mats=[];const boxes=[];
+const material=(c,r=.55,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});const base=material(0xb7a88d);const fin=material(0x665743,.65,.15);
+function cube(w,h,d,x,y,z,mat){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);tower.add(m);return m}
+cube(5,.16,4,0,-.1,0,base);for(let i=0;i<7;i++){const mat=material(i===0?0x9b9d8e:0x4b4e4c,.5,.2);mats.push(mat);const m=cube(3.5,.79,2.65,0,i*.88+.4,0,mat);m.userData.floor=i;boxes.push(m);cube(3.58,.055,2.73,0,i*.88+.82,0,base);for(let x=-1.58;x<=1.59;x+=.22){cube(.035,.7,.06,x,i*.88+.4,1.36,fin);cube(.035,.7,.06,x,i*.88+.4,-1.36,fin)}}cube(3.62,.12,2.76,0,6.18,0,base);
+let yaw=.75,selected=1;function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw()}function draw(){camera.position.set(Math.sin(yaw)*11,7.2,Math.cos(yaw)*11);camera.lookAt(0,3,0);renderer.render(scene,camera)}
+function highlight(i){selected=i;mats.forEach((m,k)=>m.color.set(k===selected?0xb48e54:k===0?0x9b9d8e:0x4b4e4c));draw()}
+document.querySelectorAll('.floor').forEach(b=>b.addEventListener('click',()=>highlight(Number(b.dataset.floor))));
+const ray=new T.Raycaster();canvas.addEventListener('pointerup',e=>{const r=canvas.getBoundingClientRect(),v=new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,camera);const hit=ray.intersectObjects(boxes)[0];if(hit)document.querySelector('.floor[data-floor="'+hit.object.userData.floor+'"]')?.click()});document.getElementById('rotateLeft').addEventListener('click',()=>{yaw-=.45;draw()});document.getElementById('rotateRight').addEventListener('click',()=>{yaw+=.45;draw()});addEventListener('resize',resize);highlight(1);resize();
+}catch(e){container.hidden=true}}
