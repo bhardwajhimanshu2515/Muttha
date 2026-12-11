@@ -139,3 +139,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cinematic-home:not(.tour-ended) .mobile-nav>div a.cta.primary{background:#292929;color:#fff;border-color:#292929}
 .cinematic-home.tour-ended header{background:rgba(249,249,247,.82);color:#282828;border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(100%);-webkit-backdrop-filter:blur(18px) saturate(100%)}
 @media(max-width:650px){.cinematic-home:not(.tour-ended) header,.cinematic-home:has(#home .copy.active) header{top:10px;padding:11px 13px}.cinematic-home:not(.tour-ended) header .brand{letter-spacing:.14em}}
+
+/* Champagne-gold cinematic wordmark. */
+.cinematic-home .opening-wordmark{color:#e8c883!important;text-shadow:0 2px 18px rgba(20,25,35,.32)}
