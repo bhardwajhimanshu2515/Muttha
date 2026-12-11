@@ -13,7 +13,7 @@ try{
  texture=new T.Texture();texture.colorSpace=T.SRGBColorSpace;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;
  mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:texture,toneMapped:false}));scene.add(mesh);
 }catch(e){renderer=null}
-function resize(){if(!renderer)return;const w=canvas.clientWidth||Math.round(innerWidth*.62),h=canvas.clientHeight||Math.round(innerHeight*.8);renderer.setSize(w,h,false);const viewport=w/h;let source=16/9;mesh.scale.set(Math.min(1,source/viewport),Math.min(1,viewport/source),1);if(texture.image)renderer.render(scene,camera)}
+function resize(){if(!renderer)return;const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);const viewport=w/h;let source=16/9;mesh.scale.set(Math.max(1,source/viewport),Math.max(1,viewport/source),1);if(texture.image)renderer.render(scene,camera)}
 addEventListener('resize',resize);resize();
 const path=i=>'./frames/f'+String(i+1).padStart(4,'0')+'.webp';
 let desired=0, displayed=-1, pending=0, lastTime=0;
