@@ -1,0 +1,87 @@
+/* Muttha — architectural glass: warm mineral surfaces, restrained depth, consistent contrast. */
+:root{
+ --paper:#f8f6f1;--ink:#29251f;--bronze:#8a6844;--line:#dacfc0;
+ --glass:rgba(252,250,246,.83);--glass-strong:rgba(253,251,248,.94);
+ --glass-border:rgba(255,255,255,.78);--ease-out:cubic-bezier(.23,1,.32,1);
+ --shadow:0 22px 58px rgba(56,43,29,.10),0 1px 1px rgba(70,56,42,.05);
+}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.19em;font-weight:600;color:#765635}
+.eyebrow:before{background:#9d7950}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:not(:disabled),.button,.cta{transition:transform 160ms var(--ease-out),background-color 180ms ease,color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+button:not(:disabled):active,.button:active,.cta:active{transform:scale(.98)}
+.button,.cta{border:1px solid rgba(122,96,62,.42);background:rgba(255,255,255,.60);color:#352c21;min-height:44px;font-weight:600;letter-spacing:.015em}
+.button.primary,.cta.primary,.planner-actions .next-step{background:#352b21;color:#fff;border-color:#352b21;box-shadow:0 5px 17px #34271720}
+.button.primary:hover,.cta.primary:hover,.planner-actions .next-step:hover{background:#5c4833;color:white}
+.button:hover,.cta:hover{border-color:#8a6844;background:#f0e8db}
+button:disabled{opacity:.56;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8a6844;outline-offset:4px}
+.topbar,.cinematic-home header{background:rgba(253,251,248,.88);backdrop-filter:blur(18px) saturate(115%);-webkit-backdrop-filter:blur(18px) saturate(115%);border:1px solid rgba(255,255,255,.8);box-shadow:0 5px 24px rgba(35,27,18,.08)}
+.topbar{padding:18px 6%}
+.brand,.cinematic-home .brand{letter-spacing:.19em}
+.brand small,.cinematic-home .brand small{color:#725839;letter-spacing:.23em}
+.topbar nav a:not(.button),.desktop-nav a:not(.cta){position:relative;font-weight:500;text-decoration:none}
+.topbar nav a:not(.button):after,.desktop-nav a:not(.cta):after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#8a6844;transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease-out)}
+.topbar nav a[aria-current=page]:after,.topbar nav a:hover:after,.desktop-nav a:hover:after{transform:scaleX(1)}
+.mobile-menu>div,.mobile-nav>div{background:rgba(251,249,245,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:var(--shadow);transform-origin:top right}
+.mobile-menu[open]>div,.mobile-nav[open]>div{animation:menu-in 180ms var(--ease-out) both}
+@keyframes menu-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+/* Full-screen video geometry, texture and scroll behavior are deliberately untouched. */
+.cinematic-home .copy{background:#fbfaf6;border-color:#e3d9c9}
+.cinematic-home .shade{display:none!important}
+.cinematic-home .skip-film{background:rgba(251,250,246,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* Main editorial sections: real architecture softly visible through local frosted surfaces. */
+.cinematic-home #corporate-intro,.cinematic-home #leasing,.cinematic-home #gallery,.cinematic-home #portfolio,.cinematic-home #tenants,.cinematic-home #investors,.cinematic-home #about{
+ isolation:isolate;position:relative;overflow:hidden;background-color:#f4eee4;border-top:1px solid #e4d9ca;padding-top:clamp(65px,8vw,120px);padding-bottom:clamp(65px,8vw,120px)
+}
+.cinematic-home #corporate-intro:before,.cinematic-home #leasing:before,.cinematic-home #gallery:before,.cinematic-home #portfolio:before,.cinematic-home #tenants:before,.cinematic-home #investors:before,.cinematic-home #about:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat
+}
+.cinematic-home #corporate-intro:before{background-image:linear-gradient(110deg,rgba(250,246,239,.92),rgba(245,237,224,.79)),url('wave11.jpg')}
+.cinematic-home #leasing:before{background-image:linear-gradient(120deg,rgba(248,244,235,.84),rgba(221,203,179,.65)),url('wave12.jpg')}
+.cinematic-home #gallery:before{background-image:linear-gradient(110deg,rgba(250,247,241,.95),rgba(235,222,203,.79)),url('wave1.jpg')}
+.cinematic-home #portfolio:before{background-image:linear-gradient(110deg,rgba(250,247,240,.93),rgba(235,219,200,.76)),url('wave4.jpg')}
+.cinematic-home #tenants:before{background-image:linear-gradient(120deg,rgba(247,242,234,.93),rgba(235,220,203,.72)),url('wave10.jpg')}
+.cinematic-home #investors:before{background-image:linear-gradient(115deg,rgba(249,245,237,.95),rgba(221,204,182,.72)),url('wave3.jpg')}
+.cinematic-home #about:before{background-image:linear-gradient(120deg,rgba(247,242,235,.95),rgba(228,217,199,.77)),url('wave6.jpg')}
+.cinematic-home .corporate-section .section-heading{gap:42px;margin-bottom:46px}
+.cinematic-home .corporate-section h2,.cinematic-home #gallery h2{font-size:clamp(42px,5.4vw,78px);line-height:1.01;color:#2e281f}
+.cinematic-home .corporate-section .section-heading p{max-width:420px;color:#51473b}
+.cinematic-home .project-card,.cinematic-home .investor-grid article,.cinematic-home .enquiry-card,.cinematic-home .tenant-content,.cinematic-home .about-layout>div,.cinematic-home #gallery figure{
+ background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(110%);-webkit-backdrop-filter:blur(20px) saturate(110%);border-radius:2px
+}
+.cinematic-home .project-card{overflow:hidden}.cinematic-home .project-info{padding:32px}.cinematic-home .project-image{height:clamp(220px,25vw,360px)}.cinematic-home .project-tag{background:rgba(250,247,240,.91);border:1px solid #ffffff9c;backdrop-filter:blur(10px)}
+.cinematic-home .project-card h3{font-size:clamp(28px,3.2vw,41px)}
+.cinematic-home .tenant-content{padding:30px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.cinematic-home .tenant-layout{gap:0;align-items:stretch}.cinematic-home .tenant-layout>img{height:100%;min-height:490px}
+.cinematic-home .tenant-item{border-color:#b09a7c44}
+.cinematic-home .about-layout{gap:0;align-items:stretch}.cinematic-home .about-layout>div{padding:36px}.cinematic-home .about-layout figure{position:relative}.cinematic-home .about-layout img{height:100%;min-height:350px}.cinematic-home .about-layout figcaption{position:absolute;bottom:0;left:0;right:0;background:#f8f4ebd9;backdrop-filter:blur(12px);padding:10px 15px;margin:0}
+.cinematic-home .investor-grid article{padding:30px}.cinematic-home .investor-grid h3{font-size:clamp(24px,2.5vw,32px)}.cinematic-home .investor-grid p{color:#584b3d}
+.cinematic-home .leasing{gap:0;grid-template-columns:1fr 1.03fr;align-items:stretch}.cinematic-home .leasing-intro{padding:30px 34px;background:rgba(250,246,238,.70);backdrop-filter:blur(13px);border:1px solid rgba(255,255,255,.7)}.cinematic-home .concierge-image{height:260px;margin-bottom:28px}.cinematic-home .enquiry-card{padding:38px 40px;background:rgba(253,251,247,.88);border-left:0}.cinematic-home .choice span{background:rgba(255,255,255,.53);border-color:#ccbeaa}.cinematic-home .choice input:checked+span{background:rgba(213,190,154,.32);border-color:#9d7950;box-shadow:inset 0 0 0 1px #9d7950}.cinematic-home .amenity-choices span{background:rgba(255,255,255,.67)}.cinematic-home .amenity-choices input:checked+span{background:#dbcfb8}.cinematic-home .planner-step>input,.cinematic-home .planner-step>textarea{background:#ffffffad}
+.cinematic-home #gallery .grid{gap:19px}.cinematic-home #gallery figure{padding:0 0 14px;overflow:hidden}.cinematic-home #gallery .grid img{height:clamp(210px,24vw,320px)}.cinematic-home #gallery figcaption{padding:0 14px;color:#594e3e}
+.cinematic-home .site-end,.site-footer{background:#2f271f;color:#fff9ee;border-top:1px solid #6d5742}.cinematic-home .site-end p,.site-footer p{color:#e0d3bd}
+@media(hover:hover){.project-image img,.project-card>img,.panel img{transition:transform 450ms var(--ease-out)}.project-card:hover img{transform:scale(1.025)}.project-card:hover{box-shadow:0 25px 65px #4b36251c}.choice:hover span,.amenity-choices label:hover span{border-color:#aa8964}}
+/* Dedicated pages share the same material vocabulary. */
+.inner-page{background:#f6f1e8}
+.inner-page #content{position:relative;isolation:isolate;background:radial-gradient(ellipse at 100% 0,#e7dac6 0,transparent 43%),linear-gradient(140deg,#f8f5ef,#eae0d1 55%,#f8f5ee)}
+.inner-page #content:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#f9f6efcc,#f2e8d9e0),url('wave11.jpg') center top/cover fixed;opacity:.5}
+.inner-page .wrap{padding-top:clamp(55px,7vw,94px);padding-bottom:clamp(55px,7vw,94px)}
+.inner-page .page-hero{grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.inner-page .page-hero>div{padding:clamp(25px,4vw,52px);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.inner-page .page-hero>img{height:100%;min-height:440px;object-fit:cover;box-shadow:var(--shadow)}
+.inner-page .page-hero h1{font-size:clamp(44px,5.9vw,86px);line-height:.99}
+.inner-page .page-hero .lead{font-size:17px;line-height:1.65;color:#51473a}
+.inner-page .page-hero .button{align-self:flex-start}.inner-page .section-head{gap:35px;margin-bottom:36px}
+.inner-page .panel,.inner-page .project-card,.inner-page .filter,.inner-page .floor-info,.inner-page .building,.inner-page .form-panel{background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(110%);-webkit-backdrop-filter:blur(18px) saturate(110%)}
+.inner-page .filter{padding:25px}.inner-page .project-card .content{padding:30px}.inner-page .project-card h3{font-size:36px}.inner-page .panel{padding:28px}
+.inner-page .floor{background:rgba(255,255,255,.48);border-color:#c7b69f}.inner-page .floor[aria-pressed=true]{background:#6f5435;color:#fff}.inner-page .building-model canvas{background:transparent}
+.inner-page .plan{background:rgba(255,255,255,.65)}.inner-page .form-panel{padding:clamp(24px,4vw,48px);max-width:960px}
+.inner-page input,.inner-page select,.inner-page textarea{background:rgba(255,255,255,.76);border-color:#c8b9a5}
+.inner-page .status{background:#fff9f0bf;border-color:#ccb89d}
+.inner-page .faq details{background:rgba(255,255,255,.48);border:1px solid #ffffff9c;margin:8px 0;padding:17px 20px;box-shadow:0 3px 14px #5c44250a}
+.inner-page .map{border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cinematic-home .project-card,.cinematic-home .investor-grid article,.cinematic-home .enquiry-card,.cinematic-home .tenant-content,.cinematic-home .about-layout>div,.inner-page .panel,.inner-page .project-card,.inner-page .filter,.inner-page .floor-info,.inner-page .building,.inner-page .form-panel{background:#fdfaf5}}
+@media(max-width:850px){.inner-page .page-hero{grid-template-columns:1fr}.inner-page .page-hero>img{min-height:0;height:300px}.inner-page .page-hero>div{padding:27px}.inner-page .section-head{gap:10px}.cinematic-home .corporate-section .section-heading{gap:12px}.cinematic-home .leasing{grid-template-columns:1fr;gap:0}.cinematic-home .leasing-intro{padding:24px}.cinematic-home .enquiry-card{border-left:1px solid var(--glass-border);border-top:0;padding:27px}.cinematic-home .tenant-layout,.cinematic-home .about-layout{grid-template-columns:1fr}.cinematic-home .tenant-layout>img{height:290px;min-height:0}.cinematic-home .about-layout img{height:280px;min-height:0}.cinematic-home .tenant-content,.cinematic-home .about-layout>div{padding:24px}}
+@media(max-width:650px){.cinematic-home #corporate-intro,.cinematic-home #leasing,.cinematic-home #gallery,.cinematic-home #portfolio,.cinematic-home #tenants,.cinematic-home #investors,.cinematic-home #about{padding-top:52px;padding-bottom:52px}.cinematic-home .corporate-section h2,.cinematic-home #gallery h2{font-size:43px}.cinematic-home .leasing-intro,.cinematic-home .enquiry-card{padding:22px}.cinematic-home .concierge-image{height:200px}.cinematic-home .investor-grid article,.cinematic-home .project-info{padding:23px}.inner-page .wrap{padding:44px 5%}.inner-page .page-hero>img{height:260px}.inner-page .page-hero h1{font-size:48px}.inner-page .project-card .content,.inner-page .panel,.inner-page .filter{padding:20px}.topbar{padding:13px 5%}.cinematic-home header{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
