@@ -1,7 +1,5 @@
-# Muttha Chambers I
+# Muttha Group
 
-A self-contained Three.js / WebGL commercial real estate website with 304 optimized video frames.
+Pitch-ready commercial property concept with preserved full-viewport Three.js cinematic tour, portfolio finder, floor explorer, workspace visualiser, dedicated tenant and investor pages, property brochure, and site visit requests.
 
-Run `python3 -m http.server 8000` from the repository root. Netlify uses the root as its publish directory. No build step required.
-
-Client presentation concept: generated interior visuals are illustrative; reference photography credited on the website.
+Serve with python3 -m http.server 8000. Netlify publishes the root with no build step. Enable Netlify Forms and configure the approved recipient before production; the enquiry download is available locally. Illustrative floor plans and project data require client approval. Analytics event hooks are exposed as muttha:interaction; connect an approved analytics provider before collecting analytics.

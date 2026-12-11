@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mutthagroup.netlify.app/sitemap.xml
